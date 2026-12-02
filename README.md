@@ -1,48 +1,97 @@
 # Educative Study
 
-Educative 기반 기술 스터디 공통 지침 저장소. 사용자 주도의 설명, 심층 문답, 기술 검증, 시각화, Notion 지식 자산화를 위한 운영 프로토콜이다.
+Educative 기반 기술 스터디 공개 포트폴리오. 사용자 자신의 설명, 자작 그림, AI와의 문답, 기술 검증 및 오개념 정정 과정을 기록한다. Educative 공식 교재의 복제본이 아니다.
+
+## 운영 구조
+
+| 역할 | 책임 | 권장 실행 환경 |
+|---|---|---|
+| Study | 범위 합의, 설명, 심층 문답, 평가, GitHub 기록 저장 | Chat Thinking High |
+| Publishing | GitHub 기록/그림 조회, 기술 재검증, Notion 발행, 상태 갱신 | Work / Astra |
+| Review | 이전 기록 기반 복습, 날짜별 평가 기록 저장 | Chat |
+
+GitHub는 운영 지침과 공개용 학습 과정의 정본, Notion은 완성된 기술 지식의 정본이다.
 
 ## 파일 구성
 
 | 파일 | 역할 |
 |---|---|
-| [AGENTS.md](AGENTS.md) | Codex 및 기타 에이전트용 진입점·필수 규칙 |
-| [study-protocol.md](study-protocol.md) | 학습 절차·범위·질문 예산·종료 조건 |
-| [personas.md](personas.md) | 질문 및 검증 역할 |
+| [AGENTS.md](AGENTS.md) | 에이전트 진입점 및 필수 규칙 |
+| [study-protocol.md](study-protocol.md) | 학습 절차, 범위, 질문 예산, 종료 및 기록 저장 |
+| [personas.md](personas.md) | 대화 및 평가 역할 |
 | [evaluation-rubric.md](evaluation-rubric.md) | 이해도 및 종료 보고 기준 |
-| [notion-template.md](notion-template.md) | 최종 기술 문서 및 다이어그램 작성 규칙 |
-| [project-instructions.md](project-instructions.md) | ChatGPT 프로젝트에 적용할 공통 지침 |
+| [study-record-template.md](study-record-template.md) | 실제 문답, 원본 그림 및 평가 기록 |
+| [metadata-template.yaml](metadata-template.yaml) | 학습/기록/발행 상태 스키마 |
+| [publishing-protocol.md](publishing-protocol.md) | GitHub 기록 → Notion 발행 절차 |
+| [notion-template.md](notion-template.md) | 최종 기술 문서 작성 기준 |
+| [project-instructions.md](project-instructions.md) | ChatGPT 프로젝트 진입점 설정 |
+| [courses/](courses/) | Course / Chapter / Topic별 공개 학습 기록 |
 
-## 사용 방법
-
-### ChatGPT Web / Desktop
-
-1. ChatGPT 설정 > 플러그인에서 GitHub가 연결되어 있고 이 저장소를 조회할 수 있는지 확인한다.
-2. [project-instructions.md](project-instructions.md)의 구분선 아래 내용을 Educative 프로젝트 설정의 지침에 입력한다.
-3. 단원별 신규 세션에서 아래 시작 문구를 사용한다. 세션 시작 시 GitHub main의 정책 파일 5개를 직접 조회하고 적용 버전을 표시한다.
-4. 정책을 변경하면 다음 세션에서 최신 버전을 조회한다. 진행 중인 세션은 시작 시 적용한 버전을 유지한다.
-5. GitHub 접근이 불가능한 경우 사용자가 승인한 사본만 대체 지침으로 사용한다. 프로젝트 파일의 자동 동기화는 지원되지 않으므로 별도의 파일 업로드는 필수가 아니다.
-
-### Codex
-
-레포를 로컬에 clone하고 Codex에서 해당 폴더를 연다. 루트 AGENTS.md와 참조 파일을 기준으로 단원별 세션을 시작한다. Notion 연결 및 이미지 업로드는 사용 환경의 권한과 지원 기능에 맞게 설정한다.
-
-### 세션 시작 문구
+## 저장소 구조
 
 ```text
-Educative 스터디를 시작하자.
+courses/
+  <course-slug>/
+    <chapter-slug>/
+      <topic-slug>/          # Chapter가 학습 단원 자체이면 생략
+        metadata.yaml
+        study-record.md
+        images/
+        reviews/
+        sessions/           # 분할 세션이 있을 때만
+```
+
+단원별 실제 학습이 종료되면 기록과 원본 그림을 생성한다. 가짜 학습 기록은 만들지 않는다. [상세 경로 규칙](courses/README.md).
+
+## ChatGPT Web / Desktop
+
+1. GitHub 연결이 이 저장소를 읽고 쓸 수 있는지 확인한다.
+2. [project-instructions.md](project-instructions.md)의 구분선 아래 내용을 Educative 프로젝트 설정에 등록한다.
+3. 새 세션은 main의 최신 지침을 직접 조회하고 커밋을 고정한다. 진행 중인 세션은 시작 버전을 유지한다. 프로젝트 파일 자체가 자동 동기화되는 방식은 아니다.
+4. Study 종료 시 생성된 GitHub 기록 경로/커밋을 Work / Astra에 전달한다. 실제 원본 그림 업로드·조회와 Notion 이미지 발행 지원은 사용하는 환경에서 검증한다.
+
+## 실행 명령
+
+### Study
+
+```text
+스터디 시작
 Course:
 Chapter:
 Topic:
-(목차 또는 자료 첨부)
-공통 지침에 따라 학습 범위, 페르소나, 종료 조건부터 결정해줘.
 ```
 
-## 운영
+사용자 설명과 심층 문답 후 `스터디 종료`로 평가 및 GitHub 기록 저장을 수행한다.
 
-- 학습: 일반 Chat Thinking 모드를 기본으로 사용하고 복잡한 검증은 더 높은 추론 강도를 선택한다. Work는 필요 시 결과물 생성에 사용한다. 모델 가용성에 따라 조정한다.
-- 그림: Excalidraw 등으로 직접 그려 이미지로 첨부한다.
-- Notion: 최종 검증된 지식과 복습 정보를 저장한다.
-- Git: 공통 지침만 버전 관리한다. 공개 저장소에 개인 학습 기록, 교재 전문, 자격 증명 등을 저장하지 않는다.
+### Publishing
 
-현재 버전: v1.0 (초기 운영안). 첫 2~3개 단원에 적용한 뒤 질문 예산 및 문서 템플릿을 사용자와 검토한다. Skill 패키지 및 자체 앱은 필요성이 확인될 때 추가한다.
+```text
+스터디 정리 시작
+Course:
+Chapter:
+Topic:
+(Study Agent가 반환한 기록 경로 및 커밋 SHA)
+```
+
+기록 커밋과 학습 당시 정책 SHA를 구분하고, Notion 발행과 GitHub 상태 갱신을 각각 검증한다. 실제로 확인하지 못한 항목은 명시한다.
+
+### Review
+
+```text
+복습 시작
+Course:
+Chapter:
+Topic:
+```
+
+기존 기록의 취약점을 재검증하고 날짜별 복습 기록을 보존한다.
+
+### Codex
+
+레포를 clone해 폴더를 열고 AGENTS.md와 참조 정책을 적용한다. GitHub/Notion 연결은 환경에 맞게 설정한다.
+
+## 공개 정책
+
+Public 포트폴리오에는 공개 적합한 자신의 기술 설명, 문답, 평가 및 자작 그림을 저장한다. 사내 비공개 정보, 개인정보, 인증 정보, 유료 교재 전문·이미지, 비공개 링크를 커밋하지 않는다. Notion 링크는 공개 승인을 받은 경우에만 metadata에 기록한다. 원본을 확보하지 못했거나 누락된 기록을 성공으로 표시하지 않는다.
+
+현재 운영 버전: v1.1. Personas 및 Evaluation Rubric의 v1.0 정의는 변경 없이 사용한다.
