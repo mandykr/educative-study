@@ -1,0 +1,33 @@
+# v1.1 양식. 실제 값으로 채우며 가짜 SHA/날짜/평가를 만들지 않는다.
+schema_version: 1
+course:
+  title: null
+  slug: null
+chapter:
+  title: null
+  slug: null
+topic: null # 하위 Topic이 있으면 title/slug 매핑
+protocol:
+  version: null
+  commit_sha: null
+study:
+  date: null
+  session_id: null
+  status: in_progress # in_progress | completed | partial
+  target_level: null
+  achieved_level: null # 단일 수준으로 표현하기 어려우면 null, 상세 평가는 study-record.md
+record:
+  status: draft # draft | ready | incomplete
+  path: study-record.md
+  completeness: partial # complete | partial
+  images: [] # 각 항목: id, path(실제 저장 시), status(saved/missing), reason(누락 시)
+publishing:
+  status: pending # pending | published | failed
+  source_commit_sha: null # Astra가 읽은 기록 커밋. 기록 자신의 SHA를 기록 생성 시 적지 않는다.
+  published_at: null
+  notion_url: null # 공개해도 되는 링크를 사용자가 명시적으로 승인한 경우에만
+  images_verified: null
+  failure_reason: null # 공개 가능한 오류 요약만
+review:
+  last_reviewed_at: null
+  next_review_at: null
